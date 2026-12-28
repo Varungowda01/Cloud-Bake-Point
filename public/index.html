@@ -50,15 +50,59 @@ footer{text-align:center;padding-block:40px}a{color:var(--berry)}
 #layered .grid{counter-reset:n}
 #layered .item h3::before{counter-increment:n;content:counter(n);display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:var(--berry);color:var(--bg);margin-right:8px;font-size:.85em}
 label[hidden]{display:none}
+.item,.tile{transition:transform .2s,box-shadow .2s}
+.item:hover,.tile:hover{transform:translateY(-4px);box-shadow:0 8px 20px #0002}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 4px 14px #0004}
+#toast{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px}
+#toast:empty{display:none}
+footer{padding-bottom:90px}
+@media (prefers-reduced-motion:reduce){.item,.tile{transition:none}}
+#gallery figure{margin:0;background:var(--soft);border-radius:14px;padding:10px;text-align:center}
+.up{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:5}
+#pop{position:fixed;inset:0;z-index:20;background:#0009;display:grid;place-items:center;padding:20px}
+#pop>div{background:var(--bg);border-radius:18px;padding:24px;text-align:center;max-width:340px}
+.grid.steps div{background:var(--bg);border:2px solid var(--berry);border-radius:8px;box-shadow:6px 6px 0 var(--soft);padding:24px 16px;text-align:center}
+.grid.steps h3{color:var(--berry);margin-bottom:6px}
+header{background:linear-gradient(90deg,color-mix(in srgb,#ff6fa5 30%,var(--bg)),color-mix(in srgb,#ffb347 30%,var(--bg)));border-radius:0 0 18px 18px}
+h2{color:var(--berry)}
+.hero{background:linear-gradient(135deg,color-mix(in srgb,#ff6fa5 28%,var(--bg)),color-mix(in srgb,#8e7bff 28%,var(--bg)))}
+.grid>*:nth-child(4n+1){background-color:color-mix(in srgb,#ff6fa5 20%,var(--bg))}
+.grid>*:nth-child(4n+2){background-color:color-mix(in srgb,#ffb347 24%,var(--bg))}
+.grid>*:nth-child(4n+3){background-color:color-mix(in srgb,#3fc9a5 22%,var(--bg))}
+.grid>*:nth-child(4n){background-color:color-mix(in srgb,#8e7bff 22%,var(--bg))}
+nav a{padding:2px 10px;border-radius:99px}
+nav a[aria-current]{background:var(--berry);color:var(--bg)}
+footer{background:color-mix(in srgb,#8e7bff 14%,var(--bg))}
+header #q{order:3;width:100%;font-size:1.1rem;padding:14px 20px;border:2px solid var(--berry);border-radius:99px;box-shadow:0 4px 14px #0002}
+header{max-width:none}
+header #q{font-size:1.2rem;padding:18px 24px}
+.grid.steps div{transition:transform .2s,box-shadow .2s}
+.grid.steps div:hover{transform:translateY(-4px);box-shadow:0 8px 20px #0002}
+@media (prefers-reduced-motion:reduce){.grid.steps div{transition:none}}
+.grid.steps span{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:var(--soft);font-size:2rem}
+.grid.steps .btn{margin-top:12px;font-size:.9rem;padding:8px 18px}
+#gallery figure{transition:transform .2s,box-shadow .2s}
+#gallery figure:hover{transform:translateY(-4px);box-shadow:0 8px 20px #0002}
+#pop>div.big{width:min(640px,100%);max-width:640px}
+.shot{height:60vh;background:center/contain no-repeat;margin-bottom:12px}
+.btn,.mini,nav a,#slider{transition:transform .2s,box-shadow .2s,filter .2s,background-color .2s}
+.btn:hover,.mini:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0003;filter:brightness(1.1)}
+nav a:hover{background:color-mix(in srgb,var(--berry) 20%,var(--bg))}
+nav a[aria-current]:hover{background:var(--berry)}
+#slider:hover{box-shadow:0 10px 24px #0004}
+@media (prefers-reduced-motion:reduce){.btn,.mini,#gallery figure{transition:none}}
+.grid.steps span{transition:transform .2s}
+.grid.steps div:hover,.grid.steps div:active,.grid.steps div:focus-within{transform:translateY(-10px) scale(1.03);background:color-mix(in srgb,#ff6fa5 30%,var(--bg));box-shadow:0 14px 30px #0004}
+.grid.steps div:hover span,.grid.steps div:active span{transform:scale(1.25) rotate(-10deg)}
 </style>
 </head>
 <body>
 <header><h1>Cloud Bake Point</h1><input id="q" type="search" placeholder="Search cakes" aria-label="Search cakes"></header>
-<nav><a href="#home">Home</a><a href="#cakes">Categories</a><a href="#fav">Favourites</a><a href="#cart">Cart (<span id="count">0</span>)</a><a href="#about">Contact us</a><a href="#order">Order</a><a href="#faq">FAQ</a></nav>
+<nav><a href="#home">Home</a><a href="#cakes">Categories</a><a href="#fav">Favourites</a><a href="#cart">Cart (<span id="count">0</span>)</a><a href="#about">Contact us</a><a href="#order">Order</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a></nav>
 <main>
 <button type="button" class="mini" id="back">← Back</button>
-<section class="page" id="home"><div id="slider" tabindex="0" aria-label="Cake highlights"><figure style="--c:#6b3a2a"><figcaption>Birthday cakes</figcaption></figure><figure style="--c:#b4234b"><figcaption>Cupcakes</figcaption></figure><figure style="--c:#8a5a12"><figcaption>Plum cakes</figcaption></figure></div><div class="hero"><h2>Fresh cakes in Vijayanagar, Mysuru</h2><p>Open 10 AM to 10 PM</p><a class="btn" href="#order">Order a cake</a></div></section>
-<section class="page" id="cakes"><h2>Choose a category</h2><div class="grid"><a class="tile " href="#classic">Classic cakes →</a><a class="tile bphoto" href="#birthday">Birthday cakes →</a><a class="tile cphoto" href="#cupcakes">Cupcakes →</a><a class="tile pphoto" href="#plum">Plum cakes →</a><a class="tile lphoto" href="#layered">Layered cakes →</a></div></section><section class="page" id="classic"><h2>Classic cakes</h2><div class="grid"><div class="item"><h3>Black forest</h3><strong>₹500 per kg</strong><p>Chocolate sponge, cream and cherries.</p></div><div class="item"><h3>Chocolate truffle</h3><strong>₹400 per kg</strong><p>Rich, dense chocolate.</p></div><div class="item"><h3>Butterscotch</h3><strong>₹600 per kg</strong><p>Soft sponge with caramel crunch.</p></div><div class="item"><h3>Pineapple</h3><strong>₹300 per kg</strong><p>Light and fruity.</p></div><div class="item"><h3>Red velvet</h3><strong>₹700 per kg</strong><p>Mild cocoa with cream cheese frosting.</p></div></div></section><section class="page" id="birthday"><h2>Birthday cakes</h2><div class="grid"><div class="item"><h3>Photo cake</h3><strong>₹800 per kg</strong><p>Your favourite picture on top.</p></div><div class="item"><h3>Cartoon theme cake</h3><strong>₹750 per kg</strong><p>A fun design for children.</p></div><div class="item"><h3>Number cake</h3><strong>₹600 per kg</strong><p>Shaped as the age being celebrated.</p></div><div class="item"><h3>Tiered birthday cake</h3><strong>₹650 per kg</strong><p>Two layers or more for big parties.</p></div></div></section><section class="page" id="cupcakes"><h2>Cupcakes</h2><div class="grid"><div class="item"><h3>Vanilla cupcake</h3><strong>₹200 per piece</strong><p>Soft sponge with buttercream swirl.</p></div><div class="item"><h3>Chocolate cupcake</h3><strong>₹150 per piece</strong><p>Chocolate sponge and chocolate frosting.</p></div><div class="item"><h3>Red velvet cupcake</h3><strong>₹300 per piece</strong><p>Topped with cream cheese frosting.</p></div><div class="item"><h3>Strawberry cupcake</h3><strong>₹250 per piece</strong><p>Fruity sponge with pink frosting.</p></div><div class="item"><h3>Butterscotch cupcake</h3><strong>₹220 per piece</strong><p>Caramel flavour with crunchy bits.</p></div><div class="item"><h3>Rainbow sprinkle cupcake</h3><strong>₹200 per piece</strong><p>Colourful frosting, a hit with children.</p></div></div></section><section class="page" id="plum"><h2>Plum cakes</h2><div class="grid"><div class="item"><h3>Classic plum cake</h3><strong>₹200 per kg</strong><p>Fruit and nuts in a rich, spiced sponge.</p></div><div class="item"><h3>Rich fruit plum cake</h3><strong>₹300 per kg</strong><p>Extra dry fruit in every slice.</p></div><div class="item"><h3>Eggless plum cake</h3><strong>₹250 per kg</strong><p>The festive favourite without egg.</p></div></div></section><section class="page" id="layered"><h2>Layered cakes</h2><div class="cat lphoto"></div><div class="grid"><div class="item"><h3>Chocolate layer cake</h3><strong>₹300 per kg</strong><p>Layers of chocolate sponge and ganache.</p></div><div class="item"><h3>Strawberry vanilla layer cake</h3><strong>₹300 per kg</strong><p>Vanilla sponge with strawberry cream.</p></div><div class="item"><h3>Rainbow layer cake</h3><strong>₹400 per kg</strong><p>Colourful layers with light cream.</p></div><div class="item"><h3>Red velvet layer cake</h3><strong>₹500 per kg</strong><p>Red velvet with cream cheese layers.</p></div><div class="item"><h3>Butterscotch layer cake</h3><strong>₹350 per kg</strong><p>Caramel cream and crunch between layers.</p></div><div class="item"><h3>White and gold tiered cake</h3><strong>₹320 per kg</strong><p>White drip icing with gold flakes and flowers.</p></div></div></section><section class="page" id="search"><h2>Search results</h2><div class="grid" id="hits"></div><p id="none">No cakes match. Ask us for a custom cake.</p></section>
+<section class="page" id="home"><div id="slider" tabindex="0" aria-label="Cake highlights"><figure style="--c:#6b3a2a"><figcaption>Birthday cakes</figcaption></figure><figure style="--c:#b4234b"><figcaption>Cupcakes</figcaption></figure><figure style="--c:#8a5a12"><figcaption>Plum cakes</figcaption></figure></div><div class="hero"><h2>Fresh cakes in Vijayanagar, Mysuru</h2><p>Open 10 AM to 10 PM</p><a class="btn" href="#order">Order a cake</a></div><h2>How to order</h2><div class="grid steps"><div><span aria-hidden="true">🎂</span><h3>1. Choose</h3><p>Pick a cake from Categories.</p><a class="btn" href="#cakes">Browse cakes</a></div><div><span aria-hidden="true">📝</span><h3>2. Order</h3><p>Send your details on WhatsApp.</p><a class="btn" href="#order">Order now</a></div><div><span aria-hidden="true">✅</span><h3>3. Confirm</h3><p>The shop confirms price and date.</p><a class="btn" href="#about">Contact us</a></div></div><h2>Featured cakes</h2><div class="grid" id="feat"></div><h2>Find us</h2><p>Vijayanagar, Mysuru</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Cloud+Bake+Point+Vijayanagar+Mysuru">Get directions</a></section>
+<section class="page" id="cakes"><h2>Choose a category</h2><div class="grid"><a class="tile " href="#classic">Classic cakes →</a><a class="tile bphoto" href="#birthday">Birthday cakes →</a><a class="tile cphoto" href="#cupcakes">Cupcakes →</a><a class="tile pphoto" href="#plum">Plum cakes →</a><a class="tile lphoto" href="#layered">Layered cakes →</a></div></section><section class="page" id="classic"><h2>Classic cakes</h2><div class="grid"><div class="item"><h3>Black forest</h3><strong>₹500 per kg</strong><p>Chocolate sponge, cream and cherries.</p></div><div class="item"><h3>Chocolate truffle</h3><strong>₹400 per kg</strong><p>Rich, dense chocolate.</p></div><div class="item"><h3>Butterscotch</h3><strong>₹600 per kg</strong><p>Soft sponge with caramel crunch.</p></div><div class="item"><h3>Pineapple</h3><strong>₹300 per kg</strong><p>Light and fruity.</p></div><div class="item"><h3>Red velvet</h3><strong>₹700 per kg</strong><p>Mild cocoa with cream cheese frosting.</p></div></div></section><section class="page" id="birthday"><h2>Birthday cakes</h2><div class="grid"><div class="item"><h3>Photo cake</h3><strong>₹800 per kg</strong><p>Your favourite picture on top.</p></div><div class="item"><h3>Cartoon theme cake</h3><strong>₹750 per kg</strong><p>A fun design for children.</p></div><div class="item"><h3>Number cake</h3><strong>₹600 per kg</strong><p>Shaped as the age being celebrated.</p></div><div class="item"><h3>Tiered birthday cake</h3><strong>₹650 per kg</strong><p>Two layers or more for big parties.</p></div></div></section><section class="page" id="cupcakes"><h2>Cupcakes</h2><div class="grid"><div class="item"><h3>Vanilla cupcake</h3><strong>₹200 per piece</strong><p>Soft sponge with buttercream swirl.</p></div><div class="item"><h3>Chocolate cupcake</h3><strong>₹150 per piece</strong><p>Chocolate sponge and chocolate frosting.</p></div><div class="item"><h3>Red velvet cupcake</h3><strong>₹300 per piece</strong><p>Topped with cream cheese frosting.</p></div><div class="item"><h3>Strawberry cupcake</h3><strong>₹250 per piece</strong><p>Fruity sponge with pink frosting.</p></div><div class="item"><h3>Butterscotch cupcake</h3><strong>₹220 per piece</strong><p>Caramel flavour with crunchy bits.</p></div><div class="item"><h3>Rainbow sprinkle cupcake</h3><strong>₹200 per piece</strong><p>Colourful frosting, a hit with children.</p></div></div></section><section class="page" id="plum"><h2>Plum cakes</h2><div class="grid"><div class="item"><h3>Classic plum cake</h3><strong>₹200 per kg</strong><p>Fruit and nuts in a rich, spiced sponge.</p></div><div class="item"><h3>Rich fruit plum cake</h3><strong>₹300 per kg</strong><p>Extra dry fruit in every slice.</p></div><div class="item"><h3>Eggless plum cake</h3><strong>₹250 per kg</strong><p>The festive favourite without egg.</p></div></div></section><section class="page" id="layered"><h2>Layered cakes</h2><div class="cat lphoto"></div><div class="grid"><div class="item"><h3>Chocolate layer cake</h3><strong>₹300 per kg</strong><p>Layers of chocolate sponge and ganache.</p></div><div class="item"><h3>Strawberry vanilla layer cake</h3><strong>₹300 per kg</strong><p>Vanilla sponge with strawberry cream.</p></div><div class="item"><h3>Rainbow layer cake</h3><strong>₹400 per kg</strong><p>Colourful layers with light cream.</p></div><div class="item"><h3>Red velvet layer cake</h3><strong>₹500 per kg</strong><p>Red velvet with cream cheese layers.</p></div><div class="item"><h3>Butterscotch layer cake</h3><strong>₹350 per kg</strong><p>Caramel cream and crunch between layers.</p></div><div class="item"><h3>White and gold tiered cake</h3><strong>₹320 per kg</strong><p>White drip icing with gold flakes and flowers.</p></div></div></section><section class="page" id="gallery"><h2>Photo gallery</h2><div class="grid"><figure class="bphoto"><figcaption>Birthday cake</figcaption></figure><figure class="cphoto"><figcaption>Cupcakes</figcaption></figure><figure class="pphoto"><figcaption>Plum cake</figcaption></figure><figure class="lphoto"><figcaption>Tiered cake</figcaption></figure></div></section><section class="page" id="search"><h2>Search results</h2><div class="grid" id="hits"></div><p id="none">No cakes match. Ask us for a custom cake.</p></section>
 <section class="page" id="fav"><h2>Your favourites</h2><div class="grid" id="favs"></div></section><section class="page" id="cart"><h2>Your cart</h2><div id="lines"></div><p id="checkout"></p></section><section class="page" id="about"><h2>About us</h2><p>Cloud Bake Point is a cake shop in Vijayanagar, Mysuru. We make cakes for birthdays, celebrations and everyday cravings.</p><p><strong>Owner:</strong> Nikhitha</p><div class="grid"><div><h3>Choose</h3><p>Pick a flavour and weight, or describe your design.</p></div><div><h3>Confirm</h3><p>The shop confirms price and date with you.</p></div><div><h3>Celebrate</h3><p>Collect your cake and enjoy.</p></div></div><h2>Contact us</h2><p>Cloud Bake Point<br>Vijayanagar, Mysuru, Karnataka</p><p>Owner: Nikhitha<br>Phone: <a href="tel:+911234567890">+91 12345 67890</a></p><p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/916363014767">Chat on WhatsApp</a></p><p><strong>Opening hours:</strong> 10 AM to 10 PM</p><p>Full address coming soon.</p><p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Cloud+Bake+Point+Vijayanagar+Mysuru">Find us on Google Maps</a></p><h2>Customer reviews</h2><p>Tried our cakes? Tell us what you thought.</p><label>Your name<input id="rname"></label><label>Rating<select id="rstars"><option value="">Choose a rating</option><option>5 stars</option><option>4 stars</option><option>3 stars</option><option>2 stars</option><option>1 star</option></select></label><label>Your review<textarea id="rtext" rows="3"></textarea></label><button type="button" class="btn" id="rsend">Send review on WhatsApp</button></section>
 <section class="page" id="order">
 <h2>Order a cake</h2>
@@ -147,6 +191,79 @@ const showLayers=()=>{
 document.getElementById('cake').addEventListener('change',showLayers);
 addEventListener('hashchange',showLayers);
 showLayers();
+const fab=make('a','WhatsApp us','btn fab');fab.href='https://wa.me/'+PHONE;fab.target='_blank';fab.rel='noopener';
+const toast=make('div','');toast.id='toast';toast.setAttribute('role','status');
+document.body.append(fab,toast);
+let timer;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a=add]');if(!b)return;
+ toast.textContent=b.dataset.n+' added to cart';
+ clearTimeout(timer);timer=setTimeout(()=>toast.textContent='',2000);
+});
+const theme=make('button','Light / Dark','mini');theme.type='button';
+document.querySelector('header').append(theme);
+const root=document.documentElement;
+try{const t=localStorage.getItem('cbp-theme');if(t)root.dataset.theme=t}catch(e){}
+theme.onclick=()=>{
+ const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ root.dataset.theme=dark?'light':'dark';
+ try{localStorage.setItem('cbp-theme',root.dataset.theme)}catch(e){}
+};
+const up=make('button','↑ Top','mini up');up.type='button';up.hidden=true;document.body.append(up);
+up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('scroll',()=>up.hidden=scrollY<400);
+document.getElementById('feat').replaceChildren(...['Black forest','Red velvet','Photo cake'].map(n=>base.find(d=>d.querySelector('h3').textContent===n)).filter(Boolean).map(d=>d.cloneNode(true)));
+draw();
+const sum=make('div','');document.getElementById('lines').after(sum);
+function total(){
+ let t=0;const units=[];
+ for(const [n,c] of Object.entries(cart)){
+  const d=base.find(x=>x.querySelector('h3').textContent===n),p=d&&d.querySelector('strong');
+  if(!p)continue;
+  t+=c*Number(p.textContent.replace(/[^0-9]/g,''));
+  units.push(n+': '+c+(p.textContent.includes('piece')?' piece(s)':' kg'));
+ }
+ sum.replaceChildren();
+ if(!units.length)return;
+ sum.append(make('p',units.join(', ')),make('strong','Estimated total: \u20b9'+t+' (before any offer)'));
+ const a=document.querySelector('#checkout a');
+ if(a&&!a.dataset.t){a.dataset.t=1;a.href+=encodeURIComponent('\nEstimated total before offer: \u20b9'+t)}
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-a]'))total()});
+total();
+let seen=false;
+try{seen=sessionStorage.getItem('cbp-offer')}catch(e){}
+if(!seen){
+ const pop=make('div','');pop.id='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Offer');
+ const x=make('button','Close','mini');x.type='button';
+ x.onclick=()=>{pop.remove();try{sessionStorage.setItem('cbp-offer','1')}catch(e){}};
+ const box=make('div','');box.append(make('h2','50% OFF on our cakes'),make('p','Ask us on WhatsApp for offer details.'),x);
+ pop.append(box);document.body.append(pop);
+}
+const bar=document.getElementById('q');
+bar.placeholder='\ud83d\udd0d Search by cake name or flavour, e.g. chocolate';
+const names=make('datalist','');names.id='names';
+names.append(...[...new Set(base.map(d=>d.querySelector('h3').textContent))].map(n=>new Option(n)));
+document.body.append(names);bar.setAttribute('list','names');
+bar.addEventListener('input',()=>setTimeout(()=>{
+ const n=document.getElementById('hits').children.length;
+ document.querySelector('#search h2').textContent=n+(n===1?' cake':' cakes')+' found for \u201c'+bar.value.trim()+'\u201d';
+}));
+const orderNames=['Birthday cake','Cupcakes','Plum cake','White and gold tiered cake'];
+document.querySelectorAll('#gallery figure').forEach((f,i)=>{
+ const view=make('button','\ud83d\udd0d View','mini'),buy=make('button','Order this','mini');
+ view.type=buy.type='button';
+ view.onclick=()=>{
+  const box=make('div','');box.id='pop';box.setAttribute('role','dialog');box.setAttribute('aria-label','Cake photo');
+  const inner=make('div','','big'),pic=make('div','','shot'),close=make('button','Close','mini');
+  close.type='button';close.onclick=()=>box.remove();
+  box.onclick=e=>{if(e.target===box)box.remove()};
+  pic.style.backgroundImage=getComputedStyle(f,'::before').backgroundImage;
+  inner.append(pic,close);box.append(inner);document.body.append(box);close.focus();
+ };
+ buy.onclick=()=>{document.getElementById('cake').value=orderNames[i];location.hash='order';route()};
+ const row=make('p','');row.append(view,' ',buy);f.append(row);
+});
 const sl=document.getElementById('slider');
 ['Birthday cake','Cupcakes','Plum cake'].forEach((n,i)=>{
  const f=sl.children[i],s=document.getElementById('cake');
@@ -165,7 +282,7 @@ document.querySelector('nav').onclick=()=>{q.value='';setTimeout(route)};
 q.oninput=()=>{
  const t=q.value.trim().toLowerCase();
  if(!t){location.hash='cakes';route();return}
- const found=[...document.querySelectorAll('.page:not(#search) .item')].filter(d=>!d.closest('#fav')&&d.textContent.toLowerCase().includes(t));
+ const found=[...document.querySelectorAll('.page:not(#search) .item')].filter(d=>!d.closest('#fav,#feat')&&d.textContent.toLowerCase().includes(t));
  document.getElementById('hits').replaceChildren(...found.map(d=>d.cloneNode(true)));
  document.getElementById('none').hidden=found.length>0;
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='search'));
